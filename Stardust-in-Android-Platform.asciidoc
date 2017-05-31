@@ -1,1 +1,0 @@
-This project is only an android port of the stardust from the Inel. The original github repository is https://github.com/GameTechDev/stardust_vulkan.
