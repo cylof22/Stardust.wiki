@@ -1,0 +1,1 @@
+This project is only an android port of the stardust deom from Intel. The original repository is https://github.com/GameTechDev/stardust_vulkan. It is based on the SDL library and stb image library. However, the port in android use the ANativeWindow directly and also the Vulkan's android KHR surface.
