@@ -2,8 +2,9 @@ The main function used to rendering sky box is as follow:
 * int Create_Skybox_Geometry(void);
   生成一组长度为14的Triangle Strip所需要的vkMemory和vkBuffer.
 * int Create_Skybox_Pipeline(void); 
-  
+  利用Skybox对应的Vertex Shader和Fragment Shader来生成整个Skybox的渲染pipeline, 基于VK_PRIMITIVE_TRIANGLE_STRIP.
 * static int Create_Skybox_Generate_Pipeline(void); 
+  
   利用Vulkan的Compute Shader来生成Skybox需要的几何数据。主要的算法如下：
   layout(local_size_x = 14) in;
   int WA_local_size_x14;
