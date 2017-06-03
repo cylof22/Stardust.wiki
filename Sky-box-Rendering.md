@@ -27,5 +27,6 @@ The main function used to rendering sky box is as follow:
 * int Create_Skybox_Image(void);
   分配Skybox所需要的6个vkImage以及其对应的vkImageView.
 * int Render_To_Skybox_Image(void);
-  函数比较复杂。目前看来主要是用来讲Skybox对应的图片加入的显存中。同时要将图片集中在一起，然后通过Staging Buffer的办法来实现Optimal Tiling. 6张PNG图片的合并应该和上面的Skybox需要的几何生成算法有关？
+  函数比较复杂。目前看来主要是用来讲Skybox对应的图片加入的显存中。同时要将图片集中在一起，然后通过Staging Buffer的办法来实现Optimal Tiling. 6张PNG图片合并为一个Cube box.
 * static void Cmd_Render_Skybox(VkCommandBuffer cmdbuf);
+  通过ComputePipeline来生成Skybox所需要的几何数据，通过Triangle_strip来生成Skybox的最终渲染效果。
