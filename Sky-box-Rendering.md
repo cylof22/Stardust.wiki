@@ -28,6 +28,9 @@ The main function used to rendering sky box is as follow:
 * int Create_Skybox_Image(void);
   分配Skybox所需要的6个vkImage以及其对应的vkImageView.
 * int Render_To_Skybox_Image(void);
-  函数比较复杂。目前看来主要是用来讲Skybox对应的图片加入的显存中。同时要将图片集中在一起，然后通过Staging Buffer的办法来实现Optimal Tiling. 6张PNG图片合并为一个Cube box.
+  1. 将Skybox对应的六张png图片读入到内存中，通过vkCmdCopyBufferToImage 将6张图片合并为一个2D Image的Array;
+  2. 借助于s_copy_pass和s_copy_pipeline将2DImageArray转化为CubeImage. 主要的算法体现在VS_Quad_UL_INV.vert和
+     FS_Copy_Images.frag之中。VK_QUAD_UL_INV.vert主要用来生成定点和纹理坐标；FS_Copy_Images.frag则负责对2DImageArray进行采样处
+     理，并将sampler计算的结果发送到6个输出的Texture之中，构成了CubeImage的具体的数据。
 * static void Cmd_Render_Skybox(VkCommandBuffer cmdbuf);
   通过ComputePipeline来生成Skybox所需要的几何数据，通过Triangle_strip来生成Skybox的最终渲染效果。
